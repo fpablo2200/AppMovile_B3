@@ -39,15 +39,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (helper.registro.isEmpty()) {
-            helper.guardarReg(
-                nombre = "Admin",
-                apellido = "Principal",
-                correo = "admin@demo.com",
-                password = "1234",
-                sexo = "M"
-            )
-        }
+
         setContent {
             Bimestre3Theme(dynamicColor = false) {
                 AppInicio()
