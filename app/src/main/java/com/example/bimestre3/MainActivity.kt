@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -28,6 +29,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.bimestre3.ui.theme.Bimestre3Theme
+import com.example.bimestre3.utils.helper
+import com.example.bimestre3.vista.app.*
 
 import com.example.bimestre3.vista.login.*
 import com.example.bimestre3.vista.register.*
@@ -36,8 +39,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (helper.registro.isEmpty()) {
+            helper.guardarReg(
+                nombre = "Admin",
+                apellido = "Principal",
+                correo = "admin@demo.com",
+                password = "1234",
+                sexo = "M"
+            )
+        }
         setContent {
-            Bimestre3Theme(dynamicColor = false){
+            Bimestre3Theme(dynamicColor = false) {
                 AppInicio()
             }
         }
@@ -56,7 +68,8 @@ fun AppInicio(){
         composable (Routes.LOGIN){
             loginApp(
                 onGoRegister = {navControler.navigate(Routes.REGISTER)},
-                onGoRecupera = {navControler.navigate(Routes.RECUPERAR)}
+                onGoRecupera = {navControler.navigate(Routes.RECUPERAR)},
+                onDetalleApp = {navControler.navigate(Routes.PRINCIPAL)}
             )
         }
 
@@ -66,6 +79,10 @@ fun AppInicio(){
 
         composable (Routes.RECUPERAR){
             RecuperarScreen(onBack = { navControler.popBackStack()})
+        }
+
+        composable (Routes.PRINCIPAL){
+            DetalleApp(onBack = { navControler.popBackStack()})
         }
     }
 }
@@ -124,10 +141,11 @@ fun ProyectoTopAppBar(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun loginApp(onGoRegister: () -> Unit, onGoRecupera: () -> Unit) {
+fun loginApp(onGoRegister: () -> Unit, onGoRecupera: () -> Unit , onDetalleApp: () -> Unit) {
 
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var mensaje by remember { mutableStateOf("") }
 
     Scaffold(
         topBar = {
@@ -208,10 +226,22 @@ fun loginApp(onGoRegister: () -> Unit, onGoRecupera: () -> Unit) {
 
                 // boton de iniciar
                 Button(
-                    onClick = { /* accion */ },
+                    onClick = {
+                    /* evento de iniciar sesion */
+                        val result = helper.autenticar(username, password)
+                        if (result.ok) {
+                            onDetalleApp()
+                        } else {
+                            mensaje = result.mensaje ?: "usuario o contraseña incorrecta"
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Iniciar Sesión")
+                }
+                if (mensaje.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(mensaje, color = Color.Red)
                 }
 
                 // recuperar  y crear botones
@@ -231,6 +261,6 @@ fun loginApp(onGoRegister: () -> Unit, onGoRecupera: () -> Unit) {
 @Composable
 fun SaludoPreview(){
     Bimestre3Theme(dynamicColor = false, darkTheme = false) {
-        loginApp( onGoRegister = {} ,onGoRecupera = {} )
+        loginApp( onGoRegister = {} ,onGoRecupera = {} ,onDetalleApp = {} )
     }
 }

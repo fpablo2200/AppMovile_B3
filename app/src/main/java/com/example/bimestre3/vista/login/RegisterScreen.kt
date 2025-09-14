@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.bimestre3.utils.helper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -155,11 +156,16 @@ fun RegisterScreen(onBack: () -> Unit) {
                             Toast.LENGTH_LONG
                         ).show()
                     } else{
-                        guardarReg(nombre, apellido, correo, password, sexoSeleccionado)
-
+                        helper.guardarReg(
+                            nombre,
+                            apellido,
+                            correo,
+                            password,
+                            sexoSeleccionado
+                        )
                         Toast.makeText(
                             context,
-                            "Usuario guardado. Registros: ${registro.size}",
+                            "Usuario guardado.",
                             Toast.LENGTH_LONG
                         ).show()
                     }
@@ -171,25 +177,4 @@ fun RegisterScreen(onBack: () -> Unit) {
             }
         }
     }
-}
-
-
-var registro = mutableListOf<Map<String, String>>()
-
-fun guardarReg(
-    nombre: String,
-    apellido: String,
-    correo: String,
-    password: String,
-    sexo: String
-) {
-    val nuevoRegistro = mapOf(
-        "nombre" to nombre,
-        "apellido" to apellido,
-        "correo" to correo,
-        "password" to password,
-        "sexo" to sexo
-    )
-
-    registro.add(nuevoRegistro)
 }
