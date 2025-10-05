@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "95201674629",
+    "project_id": "appmovilb3",
+    "storage_bucket": "appmovilb3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:95201674629:android:ea6453b336932bd54270ec",
+        "android_client_info": {
+          "package_name": "com.example.bimestre3"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB140UslS8qXM8XnQhsC6wDsVAVT6GpZEU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

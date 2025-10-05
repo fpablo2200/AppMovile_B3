@@ -6,4 +6,6 @@ object Routes {
     const val RECUPERAR = "recuperar"
 
     const val PRINCIPAL = "detalleApp"
+
+    const val LISTAEJER = "listaApp"
 }

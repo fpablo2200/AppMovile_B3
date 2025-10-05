@@ -149,27 +149,27 @@ fun RegisterScreen(onBack: () -> Unit) {
                 onClick = {
                     if (nombre.isBlank() || apellido.isBlank() || correo.isBlank() ||
                         password.isBlank() || sexoSeleccionado.isBlank()
-                    ){
+                    ) {
                         Toast.makeText(
                             context,
                             "Todos los campos son obligatorios",
                             Toast.LENGTH_LONG
                         ).show()
-                    } else{
+                    } else {
                         helper.guardarReg(
                             nombre,
                             apellido,
                             correo,
                             password,
                             sexoSeleccionado
-                        )
-                        Toast.makeText(
-                            context,
-                            "Usuario guardado.",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        ) { ok, mensaje ->
+                            if (ok) {
+                                Toast.makeText(context, mensaje, Toast.LENGTH_LONG).show()
+                            } else {
+                                Toast.makeText(context, mensaje, Toast.LENGTH_LONG).show()
+                            }
+                        }
                     }
-
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {

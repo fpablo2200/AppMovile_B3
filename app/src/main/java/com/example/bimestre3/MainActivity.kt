@@ -34,10 +34,12 @@ import com.example.bimestre3.vista.app.*
 
 import com.example.bimestre3.vista.login.*
 import com.example.bimestre3.vista.register.*
+import com.google.firebase.FirebaseApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FirebaseApp.initializeApp(this)
         enableEdgeToEdge()
 
         setContent {
@@ -220,11 +222,12 @@ fun loginApp(onGoRegister: () -> Unit, onGoRecupera: () -> Unit , onDetalleApp: 
                 Button(
                     onClick = {
                     /* evento de iniciar sesion */
-                        val result = helper.autenticar(username, password)
-                        if (result.ok) {
-                            onDetalleApp()
-                        } else {
-                            mensaje = result.mensaje ?: "usuario o contraseña incorrecta"
+                        helper.autenticar(username, password) { result ->
+                            if (result.ok) {
+                                onDetalleApp()
+                            } else {
+                                mensaje = result.mensaje ?: "usuario o contraseña incorrecta"
+                            }
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
